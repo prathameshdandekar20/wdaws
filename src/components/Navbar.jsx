@@ -2,13 +2,14 @@ import { Menu, X, Leaf, Moon, Sun, LogOut, User } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { useTheme } from '../context/ThemeContext';
 import './Navbar.css';
 
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
-    const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
 
+    const { theme, toggleTheme } = useTheme();
     const { isAuthenticated, user, logout } = useAuth();
     const navigate = useNavigate();
 
@@ -19,15 +20,6 @@ export default function Navbar() {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    useEffect(() => {
-        document.body.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
-    }, [theme]);
-
-    const toggleTheme = () => {
-        setTheme(theme === 'light' ? 'dark' : 'light');
-    };
 
     const handleLogout = async () => {
         await logout();
@@ -48,6 +40,7 @@ export default function Navbar() {
                     <a href="/#marketplace">Marketplace</a>
                     <a href="/#history">History</a>
                     <a href="/#achievements">Achievements</a>
+                    <a href="/#ratings">Ratings</a>
                     <a href="/#contact">Contact</a>
                 </div>
 
@@ -87,6 +80,7 @@ export default function Navbar() {
                     <a href="/#marketplace" onClick={() => setIsOpen(false)}>Marketplace</a>
                     <a href="/#history" onClick={() => setIsOpen(false)}>History</a>
                     <a href="/#achievements" onClick={() => setIsOpen(false)}>Achievements</a>
+                    <a href="/#ratings" onClick={() => setIsOpen(false)}>Ratings</a>
                     <a href="/#contact" onClick={() => setIsOpen(false)}>Contact</a>
                     <hr />
                     <button className="theme-toggle flex items-center gap-2" onClick={toggleTheme} style={{ textAlign: 'left', padding: '10px 0' }}>

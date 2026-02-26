@@ -7,6 +7,7 @@ import MarketplacePreview from './components/MarketplacePreview';
 import History from './components/History';
 import Achievements from './components/Achievements';
 import Testimonials from './components/Testimonials';
+import RatingSystem from './components/RatingSystem';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -36,6 +37,7 @@ function LandingPage() {
         <History />
         <Achievements />
         <Testimonials />
+        <RatingSystem />
         <Contact />
       </main>
       <Footer />

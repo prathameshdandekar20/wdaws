@@ -1,9 +1,24 @@
-import { Leaf } from 'lucide-react';
+import { Leaf, Moon, Sun, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useTheme } from '../../context/ThemeContext';
 import './Auth.css';
 
 export default function AuthLayout({ children, heading, subtitle }) {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <div className="auth-page">
+      {/* Top action bar */}
+      <div className="auth-top-bar">
+        <Link to="/" className="auth-home-link">
+          <ArrowLeft size={16} />
+          <span>Back to Home</span>
+        </Link>
+        <button className="auth-theme-toggle" onClick={toggleTheme}>
+          {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+        </button>
+      </div>
+
       {/* ---- Left branding panel ---- */}
       <div className="auth-branding">
         <div className="auth-orb auth-orb-1" />
